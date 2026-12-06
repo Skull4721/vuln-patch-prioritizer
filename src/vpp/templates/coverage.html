@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Coverage{% endblock %}
+{% block content %}
+<h1>Coverage and data quality</h1>
+<p class="lead">A scan is only as good as its inputs. These rows were skipped or need a person to confirm them.
+  Fix unmapped rows by adding a <code>cpe</code> column (for example <code>cpe:2.3:a:zoom:workplace</code>).</p>
+<table class="data">
+  <thead><tr><th>Kind</th><th>Host</th><th>Vendor</th><th>Product</th><th>Version</th><th>Detail</th></tr></thead>
+  <tbody>
+  {% for c in r.coverage %}
+  <tr><td><span class="tag warn">{{ c.kind }}</span></td><td><a href="/hosts/{{ c.item.host }}">{{ c.item.host }}</a></td>
+    <td>{{ c.item.vendor }}</td><td>{{ c.item.product }}</td><td class="mono">{{ c.item.version }}</td><td class="small">{{ c.detail }}</td></tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">Every row was mapped and parsed.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% for title, items in [("Inventory errors (rows skipped)", r.inventory_errors), ("Inventory warnings", r.inventory_warnings), ("Feed warnings", r.feeds.warnings), ("Matching warnings", r.match_warnings)] %}
+{% if items %}
+<h2>{{ title }}</h2>
+<ul class="small">{% for w in items %}<li>{{ w }}</li>{% endfor %}</ul>
+{% endif %}
+{% endfor %}
+{% endblock %}

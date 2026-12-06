@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Patch queue{% endblock %} · vuln-patch-prioritizer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a href="/">vuln-patch-prioritizer</a></div>
+  <nav>
+    <a href="/" class="{{ 'active' if nav == 'overview' }}">Overview</a>
+    <a href="/patches" class="{{ 'active' if nav == 'patches' }}">Patch queue</a>
+    <a href="/hosts" class="{{ 'active' if nav == 'hosts' }}">Hosts</a>
+    <a href="/cves" class="{{ 'active' if nav == 'cves' }}">CVEs</a>
+    <a href="/coverage" class="{{ 'active' if nav == 'coverage' }}">Coverage{% if r.coverage or r.inventory_errors %} <span class="count">{{ r.coverage|length + r.inventory_errors|length }}</span>{% endif %}</a>
+  </nav>
+  <div class="exports">
+    <a href="/export/patches.csv">Patches CSV</a>
+    <a href="/export/findings.csv">Findings CSV</a>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  {% from "_macros.html" import freshness %}
+  {{ freshness(r) }}
+</footer>
+</body>
+</html>

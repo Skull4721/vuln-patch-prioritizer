@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import finding_rows %}
+{% block title %}{{ c.cve_id }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/cves">CVEs</a> /</p>
+<h1>{{ c.cve_id }} {% if kev %}<span class="tag kev big">Known exploited</span>{% endif %}</h1>
+<p class="lead">{{ c.description }}</p>
+<div class="kpis">
+  <div class="kpi"><div class="kpi-label">CVSS {{ c.cvss.version if c.cvss }}</div>
+    <div class="kpi-value">{{ "%.1f"|format(c.cvss.base_score) if c.cvss else "–" }}</div>
+    <div class="kpi-note">{{ c.cvss.severity|lower if c.cvss else "not scored" }}{% if c.cvss %} · {{ c.cvss.source }}{% endif %}</div></div>
+  <div class="kpi"><div class="kpi-label">EPSS (30-day exploit probability)</div>
+    <div class="kpi-value">{{ epss.epss|pct if epss else "–" }}</div>
+    <div class="kpi-note">{% if epss %}percentile {{ epss.percentile|pct }} · scored {{ epss.date or "?" }}{% else %}no score loaded{% endif %}</div></div>
+  <div class="kpi {{ 'alert' if kev }}"><div class="kpi-label">CISA KEV</div>
+    <div class="kpi-value">{{ "Yes" if kev else "No" }}</div>
+    <div class="kpi-note">{% if kev %}added {{ kev.date_added }}, federal due {{ kev.due_date or "–" }}{% else %}not in the loaded catalog{% endif %}</div></div>
+  <div class="kpi"><div class="kpi-label">Hosts affected</div><div class="kpi-value">{{ findings|map(attribute="host")|unique|list|length }}</div>
+    <div class="kpi-note">published {{ c.published or "?" }}</div></div>
+</div>
+{% if kev %}
+<div class="callout"><strong>{{ kev.name }}.</strong> CISA's required action: {{ kev.required_action }}</div>
+{% endif %}
+{% if c.cvss %}<p class="mono small">{{ c.cvss.vector }}</p>{% endif %}
+<p class="small">Weaknesses: {{ c.cwes|join(", ") or "–" }} · <a href="https://nvd.nist.gov/vuln/detail/{{ c.cve_id }}" rel="noopener">NVD entry</a></p>
+<h2>Affected hosts</h2>
+{{ finding_rows(r, findings, show_cve=False) }}
+<h2>Affected configurations (from NVD)</h2>
+<table class="data compact">
+  <thead><tr><th>CPE criteria</th><th>Versions</th><th>Vulnerable</th></tr></thead>
+  <tbody>
+  {% for cfg in c.configurations %}{% for node in cfg.nodes %}{% for m in node.matches %}
+  <tr><td class="mono small">{{ m.criteria }}</td><td class="small">{{ m.describe_range() }}</td><td>{{ "yes" if m.vulnerable else "platform" }}</td></tr>
+  {% endfor %}{% endfor %}{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

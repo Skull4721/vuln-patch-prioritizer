@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, kev_tag %}
+{% block title %}CVEs{% endblock %}
+{% block content %}
+<h1>CVEs found in this fleet</h1>
+<table class="data">
+  <thead><tr><th>CVE</th><th>Worst priority</th><th class="num">CVSS</th><th class="num">EPSS</th><th>KEV</th><th class="num">Hosts</th><th>Summary</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td class="nowrap"><a href="/cves/{{ row.cve.cve_id }}">{{ row.cve.cve_id }}</a></td>
+    <td>{{ badge(row.worst) }}</td>
+    <td class="num">{{ "%.1f"|format(row.cve.cvss.base_score) if row.cve.cvss else "–" }}</td>
+    <td class="num">{{ row.epss.epss|pct if row.epss else "–" }}</td>
+    <td>{{ kev_tag(row.kev) }}</td>
+    <td class="num">{{ row.hosts }}</td>
+    <td class="small">{{ row.cve.description|truncate(140) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

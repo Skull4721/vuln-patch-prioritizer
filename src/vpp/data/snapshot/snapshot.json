@@ -1,0 +1,16 @@
+{
+  "label": "Bundled demo snapshot, data checked 2026-12-05 (16 CVEs)",
+  "retrieved": "2026-12-05",
+  "sources": {
+    "nvd": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=<id>",
+    "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "epss": "https://api.first.org/data/v1/epss?cve=<id>"
+  },
+  "notes": [
+    "Every CVE ID, date, CVSS score/vector, CWE, KEV date and EPSS value was read from the official NVD API, the CISA KEV catalog (via NVD's cisaExploitAdd/cisaActionDue fields) and the FIRST EPSS API.",
+    "Files are trimmed to the products in the sample inventory: cpeMatch lists only keep entries for those products (for example, the Fedora/Debian/Teams entries of CVE-2023-4863 are dropped, and only PAN-OS 10.2.x entries are kept for CVE-2024-3400).",
+    "matchCriteriaId, vulnStatus, sourceIdentifier and most references were removed to keep the files small. Descriptions are abridged.",
+    "KEV knownRansomwareCampaignUse was not checked for this snapshot and is set to 'Unknown' for every entry. KEV vendorProject/product labels and the Log4j requiredAction text are paraphrased.",
+    "EPSS values change daily; each row keeps the date the score was published for. Run 'vpp update-feeds' for current data."
+  ]
+}

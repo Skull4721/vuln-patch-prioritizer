@@ -1,0 +1,132 @@
+host,os,vendor,product,version,internet_facing,business_criticality
+WS-ACCT-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,high
+WS-ACCT-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.141,no,high
+WS-ACCT-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Microsoft Edge,116.0.1938.69,no,high
+WS-ACCT-01,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,23.01,no,high
+WS-ACCT-01,Windows 10 Enterprise 22H2,Adobe,Adobe Acrobat Reader,24.004.20220,no,high
+WS-ACCT-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,high
+WS-ACCT-02,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.141,no,high
+WS-ACCT-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Microsoft Edge,131.0.2903.70,no,high
+WS-ACCT-02,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,23.01,no,high
+WS-ACCT-02,Windows 10 Enterprise 22H2,win.rar GmbH,WinRAR,6.22,no,high
+WS-ACCT-03,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.5131,no,high
+WS-ACCT-03,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,131.0.6778.86,no,high
+WS-ACCT-03,Windows 10 Enterprise 22H2,Microsoft Corporation,Microsoft Edge,131.0.2903.70,no,high
+WS-ACCT-03,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,24.09,no,high
+WS-ACCT-04,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.4460,no,high
+WS-ACCT-04,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,high
+WS-ACCT-04,Windows 11 Enterprise 23H2,Microsoft Corporation,Microsoft Edge,131.0.2903.70,no,high
+WS-ACCT-04,Windows 11 Enterprise 23H2,Igor Pavlov,7-Zip,24.09,no,high
+WS-ACCT-04,Windows 11 Enterprise 23H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,high
+WS-HR-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.4651,no,high
+WS-HR-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,115.0.5790.171,no,high
+WS-HR-01,Windows 10 Enterprise 22H2,Mozilla,Mozilla Firefox,128.0.3,no,high
+WS-HR-01,Windows 10 Enterprise 22H2,win.rar GmbH,WinRAR,6.22,no,high
+WS-HR-01,Windows 10 Enterprise 22H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,high
+WS-HR-02,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.3880,no,high
+WS-HR-02,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,high
+WS-HR-02,Windows 11 Enterprise 23H2,Mozilla,Mozilla Firefox,132.0.2,no,high
+WS-HR-02,Windows 11 Enterprise 23H2,Igor Pavlov,7-Zip,24.09,no,high
+WS-HR-03,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.4460,no,medium
+WS-HR-03,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,medium
+WS-HR-03,Windows 11 Enterprise 23H2,Microsoft Corporation,Microsoft Edge,131.0.2903.70,no,medium
+WS-SALES-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,medium
+WS-SALES-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.141,no,medium
+WS-SALES-01,Windows 10 Enterprise 22H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,medium
+WS-SALES-01,Windows 10 Enterprise 22H2,win.rar GmbH,WinRAR,6.22,no,medium
+WS-SALES-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.4651,no,medium
+WS-SALES-02,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.187,no,medium
+WS-SALES-02,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,19.00,no,medium
+WS-SALES-02,Windows 10 Enterprise 22H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,medium
+WS-SALES-03,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.3880,no,medium
+WS-SALES-03,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,medium
+WS-SALES-03,Windows 11 Enterprise 23H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,medium
+WS-SALES-04,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.4460,no,medium
+WS-SALES-04,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,medium
+WS-SALES-04,Windows 11 Enterprise 23H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,medium
+WS-SALES-04,Windows 11 Enterprise 23H2,Igor Pavlov,7-Zip,24.09,no,medium
+WS-SALES-05,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.5131,no,medium
+WS-SALES-05,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,131.0.6778.86,no,medium
+WS-SALES-05,Windows 10 Enterprise 22H2,Mozilla,Mozilla Firefox,128.0.3,no,medium
+WS-OPS-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,medium
+WS-OPS-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.141,no,medium
+WS-OPS-01,Windows 10 Enterprise 22H2,Mozilla,Mozilla Firefox ESR,115.15.0,no,medium
+WS-OPS-01,Windows 10 Enterprise 22H2,Notepad++ Team,Notepad++,8.5.4,no,medium
+WS-OPS-01,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,23.01,no,medium
+WS-OPS-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.4651,no,medium
+WS-OPS-02,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,131.0.6778.86,no,medium
+WS-OPS-02,Windows 10 Enterprise 22H2,Mozilla,Mozilla Firefox ESR,128.3.1,no,medium
+WS-OPS-02,Windows 10 Enterprise 22H2,Notepad++ Team,Notepad++,8.6.9,no,medium
+WS-OPS-03,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.4460,no,medium
+WS-OPS-03,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,medium
+WS-OPS-03,Windows 11 Enterprise 23H2,Mozilla,Mozilla Firefox ESR,115.15.0,no,medium
+WS-OPS-03,Windows 11 Enterprise 23H2,Notepad++ Team,Notepad++,8.5.6,no,medium
+WS-OPS-04,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.3880,no,medium
+WS-OPS-04,Windows 11 Enterprise 23H2,Microsoft Corporation,Microsoft Edge,116.0.1938.69,no,medium
+WS-OPS-04,Windows 11 Enterprise 23H2,Igor Pavlov,7-Zip,23.01,no,medium
+WS-OPS-05,Windows 10 Enterprise 21H2,Microsoft Corporation,Windows 10 Enterprise 21H2,10.0.19044.3086,no,low
+WS-OPS-05,Windows 10 Enterprise 21H2,Google LLC,Google Chrome,115.0.5790.171,no,low
+WS-OPS-05,Windows 10 Enterprise 21H2,win.rar GmbH,WinRAR,5.91,no,low
+WS-IT-01,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.4460,no,high
+WS-IT-01,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,high
+WS-IT-01,Windows 11 Enterprise 23H2,Simon Tatham,PuTTY,0.80,no,high
+WS-IT-01,Windows 11 Enterprise 23H2,Notepad++ Team,Notepad++,8.6.9,no,high
+WS-IT-01,Windows 11 Enterprise 23H2,Google LLC,Chrome Remote Desktop,114.0.5735.38,no,high
+WS-IT-02,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.3880,no,high
+WS-IT-02,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,116.0.5845.141,no,high
+WS-IT-02,Windows 11 Enterprise 23H2,Simon Tatham,PuTTY,0.81,no,high
+WS-IT-02,Windows 11 Enterprise 23H2,Notepad++ Team,Notepad++,8.5.4,no,high
+WS-IT-02,Windows 11 Enterprise 23H2,Google LLC,Chrome Remote Desktop,114.0.5735.38,no,high
+WS-IT-03,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.5131,no,medium
+WS-IT-03,Windows 10 Enterprise 22H2,Mozilla,Mozilla Firefox,132.0.2,no,medium
+WS-IT-03,Windows 10 Enterprise 22H2,Simon Tatham,PuTTY,0.67,no,medium
+WS-IT-03,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,24.09,no,medium
+WS-FRONT-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,low
+WS-FRONT-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.141,no,low
+WS-FRONT-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Microsoft Edge,116.0.1938.69,no,low
+WS-FRONT-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,low
+WS-FRONT-02,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,116.0.5845.141,no,low
+WS-FRONT-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Microsoft Edge,116.0.1938.69,no,low
+WS-FRONT-03,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.4651,no,low
+WS-FRONT-03,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,131.0.6778.86,no,low
+WS-EXEC-01,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.4460,no,critical
+WS-EXEC-01,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,131.0.6778.86,no,critical
+WS-EXEC-01,Windows 11 Enterprise 23H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,critical
+WS-EXEC-01,Windows 11 Enterprise 23H2,Adobe,Adobe Acrobat Reader,24.004.20220,no,critical
+WS-EXEC-02,Windows 11 Enterprise 23H2,Microsoft Corporation,Windows 11 Enterprise 23H2,10.0.22631.3880,no,critical
+WS-EXEC-02,Windows 11 Enterprise 23H2,Google LLC,Google Chrome,116.0.5845.141,no,critical
+WS-EXEC-02,Windows 11 Enterprise 23H2,"Zoom Video Communications, Inc.",Zoom Workplace,6.2.11,no,critical
+WS-EXEC-02,Windows 11 Enterprise 23H2,win.rar GmbH,WinRAR,6.22,no,critical
+WS-KIOSK-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.3803,no,low
+WS-KIOSK-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,unknown,no,low
+WS-TRAIN-01,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.5131,no,low
+WS-TRAIN-01,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,131.0.6778.86,no,low
+WS-TRAIN-01,Windows 10 Enterprise 22H2,Mozilla,Mozilla Firefox,128.0.3,no,low
+WS-TRAIN-02,Windows 10 Enterprise 22H2,Microsoft Corporation,Windows 10 Enterprise 22H2,10.0.19045.5131,no,low
+WS-TRAIN-02,Windows 10 Enterprise 22H2,Google LLC,Google Chrome,131.0.6778.86,no,low
+WS-TRAIN-02,Windows 10 Enterprise 22H2,Igor Pavlov,7-Zip,19.00,no,low
+SRV-DC01,Windows Server 2022 Standard,Microsoft Corporation,Windows Server 2022 Standard,10.0.20348.2700,no,critical
+SRV-FILE01,Windows Server 2019 Standard,Microsoft Corporation,Windows Server 2019 Standard,10.0.17763.5936,no,high
+SRV-FILE01,Windows Server 2019 Standard,Igor Pavlov,7-Zip,23.01,no,high
+SRV-BKP01,Windows Server 2019 Standard,Microsoft Corporation,Windows Server 2019 Standard,10.0.17763.6189,no,critical
+SRV-BKP01,Windows Server 2019 Standard,Veeam Software,Veeam Backup & Replication,12.1.2.56,no,critical
+SRV-JUMP01,Windows Server 2022 Standard,Microsoft Corporation,Windows Server 2022 Standard,10.0.20348.2582,no,high
+SRV-JUMP01,Windows Server 2022 Standard,Simon Tatham,PuTTY,0.80,no,high
+SRV-WEB01,Ubuntu 22.04 LTS,OpenBSD,OpenSSH,8.9p1,yes,high
+SRV-WEB01,Ubuntu 22.04 LTS,Apache Software Foundation,Apache HTTP Server,2.4.49,yes,high
+SRV-WEB01,Ubuntu 22.04 LTS,OpenSSL Project,OpenSSL,3.0.2,yes,high
+SRV-WIKI01,Ubuntu 20.04 LTS,OpenBSD,OpenSSH,8.2p1,yes,medium
+SRV-WIKI01,Ubuntu 20.04 LTS,Atlassian,Confluence Server,8.5.1,yes,medium
+SRV-WIKI01,Ubuntu 20.04 LTS,OpenSSL Project,OpenSSL,1.1.1f,yes,medium
+SRV-APP01,Ubuntu 22.04 LTS,OpenBSD,OpenSSH,9.6p1,no,high
+SRV-APP01,Ubuntu 22.04 LTS,Apache Software Foundation,Apache Log4j,2.14.1,no,high
+SRV-APP01,Ubuntu 22.04 LTS,Apache Software Foundation,Apache Tomcat,9.0.80,no,high
+SRV-APP01,Ubuntu 22.04 LTS,Apache Software Foundation,Apache log4net,2.0.10,no,high
+SRV-APP01,Ubuntu 22.04 LTS,OpenSSL Project,OpenSSL,1.1.1w,no,high
+SRV-LEGACY01,CentOS 7,OpenBSD,OpenSSH,7.4p1,no,low
+SRV-LEGACY01,CentOS 7,OpenSSL Project,OpenSSL,1.0.2k,no,low
+SRV-LEGACY01,CentOS 7,Apache Software Foundation,Apache Log4j,1.2.17,no,low
+FW-EDGE01,FortiOS,"Fortinet, Inc.",FortiOS,7.2.5,yes,critical
+FW-BRANCH01,FortiOS,"Fortinet, Inc.",FortiOS,7.4.4,yes,high
+FW-DC01,PAN-OS,Palo Alto Networks,PAN-OS,10.2.7-h3,yes,critical
+SW-CORE01,Cisco IOS XE,"Cisco Systems, Inc.",Cisco IOS XE,17.9.4a,no,high

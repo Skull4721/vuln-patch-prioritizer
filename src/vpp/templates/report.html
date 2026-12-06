@@ -1,0 +1,42 @@
+<!doctype html>
+{% from "_macros.html" import kpis, priority_bars, patch_table, finding_rows, badge, exposure, freshness %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch priority report {{ r.today }}</title>
+<style>{{ css|safe }}</style>
+</head>
+<body>
+<main>
+<h1>Patch priority report</h1>
+<p class="lead">Generated for {{ r.today }}. {{ r.hosts|length }} hosts, {{ r.software_count }} software rows, {{ r.feeds.cves|length }} CVEs in the feeds.</p>
+{{ freshness(r) }}
+{{ kpis(r) }}
+<h2>Findings by priority</h2>
+{{ priority_bars(r) }}
+<h2>Patch queue</h2>
+{{ patch_table(r, r.patches, static=True) }}
+{% for p in r.patches %}
+<section class="patch" id="patch-{{ p.patch_id }}">
+  <h3>{{ loop.index }}. {{ patch_title(p) }}</h3>
+  <p>{{ badge(p.priority) }} Due <strong>{{ p.due }}</strong> ({{ days_until(p.due, r.today) }})</p>
+  <table class="data compact">
+    <thead><tr><th>Host</th><th>Exposure</th><th>Installed</th><th>Upgrade to</th></tr></thead>
+    <tbody>{% for host, (installed, target) in p.targets.items() %}
+      <tr><td>{{ host }}</td><td>{{ exposure(r.hosts[host].internet_facing) }}</td><td class="mono">{{ installed }}</td><td class="mono">{{ target }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  {{ finding_rows(r, p.findings, static=True) }}
+</section>
+{% endfor %}
+{% if r.coverage or r.inventory_errors %}
+<h2>Coverage gaps</h2>
+<ul class="small">
+{% for e in r.inventory_errors %}<li>{{ e }}</li>{% endfor %}
+{% for c in r.coverage %}<li><strong>{{ c.kind }}</strong>: {{ c.item.host }} / {{ c.item.product }} {{ c.item.version }}: {{ c.detail }}</li>{% endfor %}
+</ul>
+{% endif %}
+</main>
+</body>
+</html>

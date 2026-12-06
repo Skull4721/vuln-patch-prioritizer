@@ -1,0 +1,102 @@
+{% macro badge(p) -%}
+<span class="badge p{{ p.value }}" title="{{ p.name }}: {{ p.label }}">{{ p.name }} · {{ p.label }}</span>
+{%- endmacro %}
+
+{% macro kev_tag(k) -%}
+{% if k %}<span class="tag kev" title="In CISA KEV since {{ k.date_added }}">KEV</span>{% endif %}
+{%- endmacro %}
+
+{% macro exposure(facing) -%}
+{% if facing %}<span class="tag exposed">internet-facing</span>{% else %}<span class="tag internal">internal</span>{% endif %}
+{%- endmacro %}
+
+{% macro link(r, kind, id, text, static=False) -%}
+{% if not static %}<a href="/{{ kind }}s/{{ id }}">{{ text }}</a>{% elif kind == "patch" %}<a href="#patch-{{ id }}">{{ text }}</a>{% elif kind == "cve" %}<a href="https://nvd.nist.gov/vuln/detail/{{ id }}" rel="noopener">{{ text }}</a>{% else %}{{ text }}{% endif %}
+{%- endmacro %}
+
+{% macro kpis(r) %}
+<section class="kpis" aria-label="Summary">
+  <div class="kpi"><div class="kpi-label">Patches to deploy</div><div class="kpi-value">{{ r.patches|length }}</div>
+    <div class="kpi-note">fixing {{ r.findings|length }} findings</div></div>
+  <div class="kpi alert"><div class="kpi-label">Known exploited (KEV) CVEs</div><div class="kpi-value">{{ r.kev_cve_ids|length }}</div>
+    <div class="kpi-note">of {{ r.cve_ids|length }} CVEs found</div></div>
+  <div class="kpi"><div class="kpi-label">Hosts affected</div><div class="kpi-value">{{ r.affected_hosts|length }}</div>
+    <div class="kpi-note">of {{ r.hosts|length }} hosts, {{ r.software_count }} software rows</div></div>
+  <div class="kpi alert"><div class="kpi-label">Internet-facing hosts with P1/P2</div><div class="kpi-value">{{ r.exposed_urgent_hosts|length }}</div>
+    <div class="kpi-note">{{ r.exposed_urgent_hosts|join(", ") or "none" }}</div></div>
+</section>
+{% endmacro %}
+
+{% macro priority_bars(r) %}
+{% set counts = r.priority_counts() %}
+{% set pcounts = r.priority_counts("patches") %}
+{% set maxv = (counts.values()|max) or 1 %}
+<table class="bars" aria-label="Findings by priority">
+  <thead><tr><th>Priority</th><th>Findings</th><th class="num">Findings</th><th class="num">Patches</th><th>SLA</th></tr></thead>
+  <tbody>
+  {% for p in Priority %}
+  <tr>
+    <td>{{ badge(p) }}</td>
+    <td class="barcell"><svg class="barsvg" viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label="{{ p.name }}: {{ counts[p] }} findings"><title>{{ p.name }}: {{ counts[p] }} findings</title><rect class="bar p{{ p.value }}" x="0" y="0" height="12" width="{{ [(counts[p] / maxv * 100)|round(1), 0.8 if counts[p] else 0]|max }}" rx="1.5"/></svg></td>
+    <td class="num">{{ counts[p] }}</td>
+    <td class="num">{{ pcounts[p] }}</td>
+    <td class="muted">{{ r.policy.sla_days[p] }} days</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro patch_table(r, patches, static=False) %}
+<table class="data">
+  <thead><tr><th>#</th><th>Priority</th><th>Due</th><th>Patch</th><th class="num">Hosts</th><th class="num">CVEs</th><th class="num">KEV</th><th class="num">Max EPSS</th><th class="num">Max CVSS</th></tr></thead>
+  <tbody>
+  {% for p in patches %}
+  <tr>
+    <td class="muted">{{ loop.index }}</td>
+    <td>{{ badge(p.priority) }}</td>
+    <td><span class="nowrap">{{ p.due }}</span><br><span class="muted small">{{ days_until(p.due, r.today) }}</span></td>
+    <td>{{ link(r, "patch", p.patch_id, patch_title(p), static) }}
+      {% if p.internet_facing_hosts %}<br><span class="tag exposed">{{ p.internet_facing_hosts }} internet-facing</span>{% endif %}</td>
+    <td class="num">{{ p.targets|length }}</td>
+    <td class="num">{{ p.cve_ids|length }}</td>
+    <td class="num">{% if p.kev_count %}<span class="tag kev">{{ p.kev_count }}</span>{% else %}0{% endif %}</td>
+    <td class="num">{{ p.max_epss|pct }}</td>
+    <td class="num">{{ "%.1f"|format(p.max_cvss) if p.max_cvss is not none else "–" }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="9" class="muted">Nothing to patch with the loaded data.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro finding_rows(r, findings, show_host=True, show_cve=True, static=False) %}
+<table class="data">
+  <thead><tr><th>Priority</th><th>Due</th>{% if show_host %}<th>Host</th>{% endif %}<th>Product</th>{% if show_cve %}<th>CVE</th>{% endif %}<th>Why</th></tr></thead>
+  <tbody>
+  {% for f in findings %}
+  <tr>
+    <td>{{ badge(f.priority) }}</td>
+    <td class="nowrap">{{ f.due }}</td>
+    {% if show_host %}<td class="nowrap">{{ link(r, "host", f.host, f.host, static) }}</td>{% endif %}
+    <td>{{ f.match.display }} <span class="mono">{{ f.match.item.version }}</span><br><span class="muted small">{{ f.match.fix_hint }}</span></td>
+    {% if show_cve %}<td class="nowrap">{{ link(r, "cve", f.cve_id, f.cve_id, static) }} {{ kev_tag(f.kev) }}</td>{% endif %}
+    <td class="reason">{{ f.reason }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro freshness(r) %}
+<div class="freshness">
+  <strong>Data freshness.</strong>
+  Results are only as current as the feeds.
+  {% if r.feeds.snapshot_label %}Feeds: {{ r.feeds.snapshot_label }}.{% endif %}
+  NVD timestamp {{ r.feeds.nvd_timestamp or "unknown" }} ({{ r.feeds.cves|length }} CVEs loaded),
+  KEV catalog {{ r.feeds.kev_catalog_version or "not loaded" }},
+  EPSS scores up to {{ r.feeds.epss_date or "not loaded" }}.
+  Policy date: {{ r.today }}.
+</div>
+{% endmacro %}

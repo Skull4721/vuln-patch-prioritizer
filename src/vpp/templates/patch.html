@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, exposure, finding_rows %}
+{% block title %}{{ p.display_name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/patches">Patch queue</a> /</p>
+<h1>{{ patch_title(p) }}</h1>
+<p>{{ badge(p.priority) }} Due <strong>{{ p.due }}</strong> ({{ days_until(p.due, r.today) }})</p>
+<h2>Hosts and target versions</h2>
+<table class="data">
+  <thead><tr><th>Host</th><th>Exposure</th><th>Criticality</th><th>Installed</th><th>Upgrade to</th></tr></thead>
+  <tbody>
+  {% for host, (installed, target) in p.targets.items() %}
+  {% set h = r.hosts[host] %}
+  <tr><td><a href="/hosts/{{ host }}">{{ host }}</a></td><td>{{ exposure(h.internet_facing) }}</td>
+    <td>{{ h.business_criticality.label }}</td><td class="mono">{{ installed }}</td><td class="mono">{{ target }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Findings this patch clears</h2>
+{{ finding_rows(r, p.findings) }}
+{% endblock %}

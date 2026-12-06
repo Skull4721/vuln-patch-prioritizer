@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import kpis, priority_bars, patch_table %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>What to patch first</h1>
+<p class="lead">{{ r.hosts|length }} hosts checked against {{ r.feeds.cves|length }} CVEs. Patches are ordered by the
+  <a href="#policy">policy</a> below: known exploited first, then likely to be exploited, then by severity and exposure.</p>
+{{ kpis(r) }}
+<div class="grid2">
+  <section>
+    <h2>Findings by priority</h2>
+    {{ priority_bars(r) }}
+  </section>
+  <section>
+    <h2>Exposure summary</h2>
+    <table class="data compact">
+      <thead><tr><th></th><th class="num">Hosts</th><th class="num">With findings</th><th class="num">With P1</th></tr></thead>
+      <tbody>
+      {% for label, facing in [("Internet-facing", true), ("Internal", false)] %}
+        {% set hs = r.host_summaries()|selectattr("host.internet_facing", "equalto", facing)|list %}
+        <tr><td>{{ label }}</td><td class="num">{{ hs|length }}</td>
+          <td class="num">{{ hs|selectattr("findings")|list|length }}</td>
+          <td class="num">{{ hs|selectattr("worst", "equalto", Priority.P1)|list|length }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted small">{{ r.overdue_kev_findings }} findings are past CISA's KEV due date.
+      {% if r.coverage %}<a href="/coverage">{{ r.coverage|length }} inventory rows</a> need a look (unmapped names or unreadable versions).{% endif %}</p>
+  </section>
+</div>
+<section>
+  <h2>Top of the patch queue</h2>
+  {{ patch_table(r, r.patches[:8]) }}
+  {% if r.patches|length > 8 %}<p><a href="/patches">See all {{ r.patches|length }} patches</a></p>{% endif %}
+</section>
+<section id="policy">
+  <h2>Policy</h2>
+  <ol class="policy">
+    <li><strong>P1 Patch now</strong> ({{ r.policy.sla_days[Priority.P1] }} days, or CISA's KEV due date if sooner): listed in CISA's Known Exploited Vulnerabilities catalog.</li>
+    <li><strong>P2 Urgent</strong> ({{ r.policy.sla_days[Priority.P2] }} days): EPSS at or above {{ r.policy.epss_threshold|pct }}, or CVSS {{ r.policy.critical_cvss }}+ on an internet-facing host.</li>
+    <li><strong>P3 High</strong> ({{ r.policy.sla_days[Priority.P3] }} days): CVSS {{ r.policy.critical_cvss }}+ internal, or CVSS {{ r.policy.high_cvss }}+ on an internet-facing or high/critical host.</li>
+    <li><strong>P4 Medium</strong> ({{ r.policy.sla_days[Priority.P4] }} days): other CVSS {{ r.policy.high_cvss }}+, CVSS {{ r.policy.medium_cvss }}+ on a high/critical host, or not yet scored.</li>
+    <li><strong>P5 Low</strong> ({{ r.policy.sla_days[Priority.P5] }} days): everything else.</li>
+  </ol>
+</section>
+{% endblock %}

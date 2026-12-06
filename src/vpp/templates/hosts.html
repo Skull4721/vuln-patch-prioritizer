@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, exposure %}
+{% block title %}Hosts{% endblock %}
+{% block content %}
+<h1>Hosts</h1>
+<p class="lead">Sorted by worst finding, then next due date.</p>
+<table class="data">
+  <thead><tr><th>Host</th><th>OS</th><th>Exposure</th><th>Criticality</th><th>Worst</th><th>Next due</th><th class="num">CVEs</th><th class="num">KEV</th><th class="num">Patches</th><th class="num">Software</th></tr></thead>
+  <tbody>
+  {% for s in summaries %}
+  <tr>
+    <td><a href="/hosts/{{ s.host.name }}">{{ s.host.name }}</a></td>
+    <td>{{ s.host.os }}</td>
+    <td>{{ exposure(s.host.internet_facing) }}</td>
+    <td>{{ s.host.business_criticality.label }}</td>
+    <td>{% if s.worst %}{{ badge(s.worst) }}{% else %}<span class="muted">clean</span>{% endif %}</td>
+    <td class="nowrap">{{ s.next_due or "–" }}</td>
+    <td class="num">{{ s.cves }}</td>
+    <td class="num">{% if s.kev_cves %}<span class="tag kev">{{ s.kev_cves }}</span>{% else %}0{% endif %}</td>
+    <td class="num">{{ s.patches }}</td>
+    <td class="num">{{ s.software }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

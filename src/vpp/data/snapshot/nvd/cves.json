@@ -1,0 +1,1435 @@
+{
+ "resultsPerPage": 16,
+ "startIndex": 0,
+ "totalResults": 16,
+ "format": "NVD_CVE",
+ "version": "2.0",
+ "timestamp": "2026-12-05T00:00:00.000",
+ "vulnerabilities": [
+  {
+   "cve": {
+    "id": "CVE-2023-4863",
+    "published": "2023-09-12T15:15:24.327",
+    "lastModified": "2026-06-17T06:38:46.547",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Heap buffer overflow in libwebp in Google Chrome prior to 116.0.5845.187 and libwebp 1.3.2 allowed a remote attacker to perform an out of bounds memory write via a crafted HTML page."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-787"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "116.0.5845.187"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:microsoft:edge_chromium:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "116.0.1938.81"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:webmproject:libwebp:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "1.3.2"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4863",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2023-09-13",
+    "cisaActionDue": "2023-10-04",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "Google Chromium WebP Heap-Based Buffer Overflow Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-9680",
+    "published": "2024-10-09T13:15:12.090",
+    "lastModified": "2026-08-04T05:16:32.530",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A use-after-free in Animation timelines lets an attacker run code in the content process. Mozilla has had reports of this being exploited in the wild."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-416"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:mozilla:firefox:*:*:*:*:esr:*:*:*",
+          "versionEndExcluding": "115.16.1"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:mozilla:firefox:*:*:*:*:-:*:*:*",
+          "versionEndExcluding": "131.0.2"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:mozilla:firefox:*:*:*:*:esr:*:*:*",
+          "versionStartIncluding": "128.1.0",
+          "versionEndExcluding": "128.3.1"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:mozilla:thunderbird:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "115.16.0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:mozilla:thunderbird:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "128.0.1",
+          "versionEndExcluding": "128.3.1"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:mozilla:thunderbird:131.0:*:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9680",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2024-10-15",
+    "cisaActionDue": "2024-11-05",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "Mozilla Firefox Use-After-Free Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2021-44228",
+    "published": "2021-12-10T10:15:09.143",
+    "lastModified": "2026-08-11T19:33:44.513",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding some security releases) JNDI features do not protect against attacker-controlled LDAP and other JNDI endpoints. An attacker who can control log messages can execute arbitrary code when message lookup substitution is enabled."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "baseScore": 10.0,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-917"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-20"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-400"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-502"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "2.0.1",
+          "versionEndExcluding": "2.3.1"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "2.4.0",
+          "versionEndExcluding": "2.12.2"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "2.13.0",
+          "versionEndExcluding": "2.15.0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:2.0:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:2.0:beta9:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:2.0:rc1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:log4j:2.0:rc2:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2021-12-10",
+    "cisaActionDue": "2021-12-24",
+    "cisaRequiredAction": "Apply updates where they exist, or remove affected assets from the network. Temporary mitigations are acceptable only until updates are available. (Paraphrased for this snapshot.)",
+    "cisaVulnerabilityName": "Apache Log4j2 Remote Code Execution Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2023-0286",
+    "published": "2023-02-08T20:15:24.267",
+    "lastModified": "2026-10-14T20:17:22.450",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A type confusion vulnerability relating to X.400 address processing inside an X.509 GeneralName. With CRL checking enabled, an attacker may be able to read memory contents or cause a denial of service."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "baseScore": 7.4,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-843"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "1.0.2",
+          "versionEndExcluding": "1.0.2zg"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "1.1.1",
+          "versionEndExcluding": "1.1.1t"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "3.0.0",
+          "versionEndExcluding": "3.0.8"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-0286",
+      "source": "nvd@nist.gov"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-6387",
+    "published": "2024-07-01T13:15:06.467",
+    "lastModified": "2026-11-23T15:17:12.687",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A security regression (CVE-2006-5051) was discovered in OpenSSH's server (sshd). A race condition in signal handling can be triggered by an unauthenticated remote attacker who fails to authenticate within the login grace time."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-362"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-364"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "4.4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.6",
+          "versionEndIncluding": "9.8"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openbsd:openssh:4.4:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openbsd:openssh:8.5:p1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:openbsd:openssh:8.6:-:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "source": "nvd@nist.gov"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-31497",
+    "published": "2024-04-15T20:15:11.077",
+    "lastModified": "2026-06-17T07:28:32.987",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "In PuTTY 0.68 through 0.80, biased ECDSA nonce generation allows an attacker to recover a user's NIST P-521 secret key from about 60 signatures."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "baseScore": 5.9,
+        "baseSeverity": "MEDIUM"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-338"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:putty:putty:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "0.68",
+          "versionEndExcluding": "0.81"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-31497",
+      "source": "nvd@nist.gov"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2025-0411",
+    "published": "2025-01-25T05:15:09.533",
+    "lastModified": "2026-06-17T08:26:25.627",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "7-Zip Mark-of-the-Web bypass: files extracted from a crafted archive do not keep the Mark-of-the-Web, which can let an attacker run code as the current user after user interaction."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "baseScore": 7.0,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "NVD-CWE-noinfo"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-693"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:7-zip:7-zip:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "24.09"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0411",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2025-02-06",
+    "cisaActionDue": "2025-02-27",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "7-Zip Mark of the Web Bypass Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2023-38831",
+    "published": "2023-08-23T17:15:43.863",
+    "lastModified": "2026-08-05T05:16:38.580",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "RARLAB WinRAR before 6.23 allows attackers to execute arbitrary code when a user attempts to view a benign file within a ZIP archive, because a folder with the same name is processed too. Exploited in the wild from April through October 2023."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-345"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-351"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:rarlab:winrar:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "6.23"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2023-08-24",
+    "cisaActionDue": "2023-09-14",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "RARLAB WinRAR Code Execution Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-21762",
+    "published": "2024-02-09T09:15:08.087",
+    "lastModified": "2026-10-22T19:20:41.990",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "An out-of-bounds write in Fortinet FortiOS and FortiProxy allows an attacker to execute unauthorized code or commands via specifically crafted requests."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      },
+      {
+       "source": "psirt@fortinet.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-787"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "6.0.0",
+          "versionEndExcluding": "6.0.18"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "6.2.0",
+          "versionEndExcluding": "6.2.16"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "6.4.0",
+          "versionEndExcluding": "6.4.15"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "7.0.0",
+          "versionEndExcluding": "7.0.14"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "7.2.0",
+          "versionEndExcluding": "7.2.7"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "7.4.0",
+          "versionEndExcluding": "7.4.3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21762",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2024-02-09",
+    "cisaActionDue": "2024-02-16",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "Fortinet FortiOS Out-of-Bound Write Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2021-41773",
+    "published": "2021-10-05T09:15:07.593",
+    "lastModified": "2026-06-17T04:08:53.933",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A path normalization flaw in Apache HTTP Server 2.4.49 lets an attacker use path traversal to map URLs to files outside the directories configured by Alias-like directives; with CGI enabled this can lead to remote code execution. The fix in 2.4.50 was incomplete (see CVE-2021-42013)."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-22"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:apache:http_server:2.4.49:*:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2021-11-03",
+    "cisaActionDue": "2021-11-17",
+    "cisaRequiredAction": "Apply updates per vendor instructions.",
+    "cisaVulnerabilityName": "Apache HTTP Server Path Traversal Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-38063",
+    "published": "2024-08-13T18:15:10.007",
+    "lastModified": "2026-06-17T07:39:20.200",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Windows TCP/IP Remote Code Execution Vulnerability"
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "secure@microsoft.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "NVD-CWE-noinfo"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-191"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.19044.4780"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.19045.4780"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_11_22h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.22621.4037"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_11_23h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.22631.4037"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.17763.6189"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.20348.2655"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38063",
+      "source": "nvd@nist.gov"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-38193",
+    "published": "2024-08-13T18:15:28.230",
+    "lastModified": "2026-06-17T07:39:39.247",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Windows Ancillary Function Driver for WinSock Elevation of Privilege Vulnerability"
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "secure@microsoft.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "NVD-CWE-noinfo"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-416"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.19045.4780"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_11_22h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.22621.4037"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_11_23h2:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.22631.4037"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.17763.6189"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.0.20348.2655"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38193",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2024-08-13",
+    "cisaActionDue": "2024-09-03",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "Microsoft Windows Ancillary Function Driver for WinSock Privilege Escalation Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-40711",
+    "published": "2024-09-07T17:15:13.260",
+    "lastModified": "2026-06-17T07:46:23.383",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A deserialization of untrusted data vulnerability in Veeam Backup & Replication can allow an unauthenticated attacker to perform remote code execution."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-502"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:veeam:veeam_backup_\\&_replication:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.0.0.1420",
+          "versionEndExcluding": "12.2.0.334"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-40711",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2024-10-17",
+    "cisaActionDue": "2024-11-07",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "Veeam Backup and Replication Deserialization Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-3400",
+    "published": "2024-04-12T08:15:06.230",
+    "lastModified": "2026-06-17T07:44:11.533",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "baseScore": 10.0,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-77"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-20"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.0:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.0:h1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.0:h2:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.1:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.1:h1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.2:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.2:h1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.2:h2:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.2:h4:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.3:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.3:h11:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.3:h12:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.3:h2:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.3:h4:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.3:h9:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.4:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.4:h10:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.4:h2:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.4:h3:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.4:h4:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.5:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.5:h1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.5:h4:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.6:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.6:h1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.7:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.7:h1:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.7:h3:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.7:h6:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.8:-:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:paloaltonetworks:pan-os:10.2.9:-:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2024-04-12",
+    "cisaActionDue": "2024-04-19",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions as they become available.",
+    "cisaVulnerabilityName": "Palo Alto Networks PAN-OS Command Injection Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2023-22515",
+    "published": "2023-10-04T14:15:10.440",
+    "lastModified": "2026-06-17T05:35:37.127",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Broken access control in Atlassian Confluence Data Center and Server lets an external attacker create unauthorized Confluence administrator accounts on internet-facing instances. Atlassian Cloud sites are not affected."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ],
+     "cvssMetricV30": [
+      {
+       "source": "security@atlassian.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.0",
+        "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "baseScore": 10.0,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "NVD-CWE-noinfo"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-20"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:atlassian:confluence_data_center:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.0.0",
+          "versionEndExcluding": "8.3.3"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:atlassian:confluence_data_center:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.4.0",
+          "versionEndExcluding": "8.4.3"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:atlassian:confluence_data_center:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "8.5.2"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:atlassian:confluence_server:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.0.0",
+          "versionEndExcluding": "8.3.3"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:atlassian:confluence_server:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.4.0",
+          "versionEndExcluding": "8.4.3"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:atlassian:confluence_server:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "8.5.2"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-22515",
+      "source": "nvd@nist.gov"
+     }
+    ],
+    "cisaExploitAdd": "2023-10-05",
+    "cisaActionDue": "2023-10-13",
+    "cisaRequiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+    "cisaVulnerabilityName": "Atlassian Confluence Data Center and Server Broken Access Control Vulnerability"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2023-40031",
+    "published": "2023-08-25T20:15:08.517",
+    "lastModified": "2026-06-17T06:15:50.780",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Notepad++ versions 8.5.6 and prior are vulnerable to a heap buffer write overflow in Utf8_16_Read::convert, which may lead to arbitrary code execution."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-120"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-122"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:notepad-plus-plus:notepad\\+\\+:*:*:*:*:*:*:*:*",
+          "versionEndIncluding": "8.5.6"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-40031",
+      "source": "nvd@nist.gov"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, exposure, finding_rows %}
+{% block title %}{{ h.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/hosts">Hosts</a> /</p>
+<h1>{{ h.name }}</h1>
+<p>{{ h.os }} · {{ exposure(h.internet_facing) }} · business criticality <strong>{{ h.business_criticality.label }}</strong></p>
+<h2>Patches for this host</h2>
+<table class="data">
+  <thead><tr><th>Priority</th><th>Due</th><th>Patch</th><th>Installed</th><th>Upgrade to</th></tr></thead>
+  <tbody>
+  {% for p in patches %}
+  <tr><td>{{ badge(p.priority) }}</td><td class="nowrap">{{ p.due }}</td><td><a href="/patches/{{ p.patch_id }}">{{ p.display_name }}</a></td>
+    <td class="mono">{{ p.targets[h.name][0] }}</td><td class="mono">{{ p.targets[h.name][1] }}</td></tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No known vulnerabilities in the loaded feeds.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if findings %}
+<h2>Findings</h2>
+{{ finding_rows(r, findings, show_host=False) }}
+{% endif %}
+<h2>Installed software</h2>
+<table class="data compact">
+  <thead><tr><th>Vendor</th><th>Product</th><th>Version</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for it in software %}
+  <tr><td>{{ it.vendor }}</td><td>{{ it.product }}</td><td class="mono">{{ it.version }}</td>
+    <td>{% if it.row in issues %}<span class="tag warn">{{ issues[it.row].kind }}</span> <span class="muted small">{{ issues[it.row].detail }}</span>{% elif it.row in affected_rows %}<span class="tag kev">vulnerable</span>{% else %}<span class="muted">no known CVEs</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

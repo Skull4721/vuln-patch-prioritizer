@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_macros.html" import patch_table %}
+{% block title %}Patch queue{% endblock %}
+{% block content %}
+<h1>Patch queue</h1>
+<p class="lead">One row per patch. Each patch fixes every listed CVE on every listed host. Work from the top.</p>
+{{ patch_table(r, r.patches) }}
+{% endblock %}

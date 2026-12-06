@@ -1,0 +1,173 @@
+{
+ "title": "CISA Catalog of Known Exploited Vulnerabilities (vpp trimmed snapshot)",
+ "catalogVersion": "2026.12.04",
+ "dateReleased": "2026-12-04T18:49:17.5459Z",
+ "count": 11,
+ "vulnerabilities": [
+  {
+   "cveID": "CVE-2025-0411",
+   "vendorProject": "7-Zip",
+   "product": "7-Zip",
+   "vulnerabilityName": "7-Zip Mark of the Web Bypass Vulnerability",
+   "dateAdded": "2025-02-06",
+   "shortDescription": "7-Zip Mark-of-the-Web bypass: files extracted from a crafted archive do not keep the Mark-of-the-Web, which can let an attacker run code as the current user after user interaction.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2025-02-27",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2025-0411",
+   "cwes": [
+    "CWE-693"
+   ]
+  },
+  {
+   "cveID": "CVE-2024-40711",
+   "vendorProject": "Veeam",
+   "product": "Backup & Replication",
+   "vulnerabilityName": "Veeam Backup and Replication Deserialization Vulnerability",
+   "dateAdded": "2024-10-17",
+   "shortDescription": "A deserialization of untrusted data vulnerability in Veeam Backup & Replication can allow an unauthenticated attacker to perform remote code execution.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2024-11-07",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2024-40711",
+   "cwes": [
+    "CWE-502"
+   ]
+  },
+  {
+   "cveID": "CVE-2024-9680",
+   "vendorProject": "Mozilla",
+   "product": "Firefox",
+   "vulnerabilityName": "Mozilla Firefox Use-After-Free Vulnerability",
+   "dateAdded": "2024-10-15",
+   "shortDescription": "A use-after-free in Animation timelines lets an attacker run code in the content process. Mozilla has had reports of this being exploited in the wild.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2024-11-05",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2024-9680",
+   "cwes": [
+    "CWE-416"
+   ]
+  },
+  {
+   "cveID": "CVE-2024-38193",
+   "vendorProject": "Microsoft",
+   "product": "Windows",
+   "vulnerabilityName": "Microsoft Windows Ancillary Function Driver for WinSock Privilege Escalation Vulnerability",
+   "dateAdded": "2024-08-13",
+   "shortDescription": "Windows Ancillary Function Driver for WinSock Elevation of Privilege Vulnerability",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2024-09-03",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2024-38193",
+   "cwes": [
+    "CWE-416"
+   ]
+  },
+  {
+   "cveID": "CVE-2024-3400",
+   "vendorProject": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "vulnerabilityName": "Palo Alto Networks PAN-OS Command Injection Vulnerability",
+   "dateAdded": "2024-04-12",
+   "shortDescription": "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.",
+   "requiredAction": "Apply mitigations per vendor instructions as they become available.",
+   "dueDate": "2024-04-19",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+   "cwes": [
+    "CWE-77"
+   ]
+  },
+  {
+   "cveID": "CVE-2024-21762",
+   "vendorProject": "Fortinet",
+   "product": "FortiOS",
+   "vulnerabilityName": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+   "dateAdded": "2024-02-09",
+   "shortDescription": "An out-of-bounds write in Fortinet FortiOS and FortiProxy allows an attacker to execute unauthorized code or commands via specifically crafted requests.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2024-02-16",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2024-21762",
+   "cwes": [
+    "CWE-787"
+   ]
+  },
+  {
+   "cveID": "CVE-2023-22515",
+   "vendorProject": "Atlassian",
+   "product": "Confluence Data Center and Server",
+   "vulnerabilityName": "Atlassian Confluence Data Center and Server Broken Access Control Vulnerability",
+   "dateAdded": "2023-10-05",
+   "shortDescription": "Broken access control in Atlassian Confluence Data Center and Server lets an external attacker create unauthorized Confluence administrator accounts on internet-facing instances. Atlassian Cloud sites are not affected.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2023-10-13",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2023-22515",
+   "cwes": [
+    "CWE-20"
+   ]
+  },
+  {
+   "cveID": "CVE-2023-4863",
+   "vendorProject": "Google",
+   "product": "Chromium WebP",
+   "vulnerabilityName": "Google Chromium WebP Heap-Based Buffer Overflow Vulnerability",
+   "dateAdded": "2023-09-13",
+   "shortDescription": "Heap buffer overflow in libwebp in Google Chrome prior to 116.0.5845.187 and libwebp 1.3.2 allowed a remote attacker to perform an out of bounds memory write via a crafted HTML page.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2023-10-04",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2023-4863",
+   "cwes": [
+    "CWE-787"
+   ]
+  },
+  {
+   "cveID": "CVE-2023-38831",
+   "vendorProject": "RARLAB",
+   "product": "WinRAR",
+   "vulnerabilityName": "RARLAB WinRAR Code Execution Vulnerability",
+   "dateAdded": "2023-08-24",
+   "shortDescription": "RARLAB WinRAR before 6.23 allows attackers to execute arbitrary code when a user attempts to view a benign file within a ZIP archive, because a folder with the same name is processed too. Exploited in the wild from April through October 2023.",
+   "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2023-09-14",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+   "cwes": [
+    "CWE-345"
+   ]
+  },
+  {
+   "cveID": "CVE-2021-44228",
+   "vendorProject": "Apache",
+   "product": "Log4j2",
+   "vulnerabilityName": "Apache Log4j2 Remote Code Execution Vulnerability",
+   "dateAdded": "2021-12-10",
+   "shortDescription": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding some security releases) JNDI features do not protect against attacker-controlled LDAP and other JNDI endpoints. An attacker who can control log messages can execute arbitrary code when message lookup substitution is enabled.",
+   "requiredAction": "Apply updates where they exist, or remove affected assets from the network. Temporary mitigations are acceptable only until updates are available. (Paraphrased for this snapshot.)",
+   "dueDate": "2021-12-24",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+   "cwes": [
+    "CWE-917"
+   ]
+  },
+  {
+   "cveID": "CVE-2021-41773",
+   "vendorProject": "Apache",
+   "product": "HTTP Server",
+   "vulnerabilityName": "Apache HTTP Server Path Traversal Vulnerability",
+   "dateAdded": "2021-11-03",
+   "shortDescription": "A path normalization flaw in Apache HTTP Server 2.4.49 lets an attacker use path traversal to map URLs to files outside the directories configured by Alias-like directives; with CGI enabled this can lead to remote code execution. The fix in 2.4.50 was incomplete (see CVE-2021-42013).",
+   "requiredAction": "Apply updates per vendor instructions.",
+   "dueDate": "2021-11-17",
+   "knownRansomwareCampaignUse": "Unknown",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773",
+   "cwes": [
+    "CWE-22"
+   ]
+  }
+ ]
+}
