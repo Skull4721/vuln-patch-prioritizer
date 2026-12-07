@@ -226,6 +226,32 @@ What the tests cover:
   incremental vs. full NVD refresh, EPSS batching. No network is used.
 - **Web / CLI**: every page, 404s, HTML escaping of hostile host names, CSV formula injection, exit codes.
 
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.11+ |
+| Web | FastAPI, Uvicorn, Jinja2 |
+| Data feeds | NVD CVE data, CISA KEV catalog, FIRST EPSS scores |
+| Matching | CPE-based software matching |
+| Quality | pytest + coverage, Ruff |
+| CI | GitHub Actions |
+
+## Project layout
+
+```text
+src/vpp/        Inventory loading, CPE matching, scoring policy and web app
+src/vpp/feeds/  NVD, CISA KEV and FIRST EPSS feed parsers
+docs/           Screenshots
+tests/          pytest suite
+```
+
+## What CI checks
+
+Every push and pull request runs [GitHub Actions](.github/workflows/ci.yml):
+
+- **Test**: Lint; Test; Demo scan smoke test
+
 ## Design decisions and trade-offs
 
 - **No fuzzy name matching.** Product names are mapped through an explicit alias table plus Windows
