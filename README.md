@@ -2,9 +2,7 @@
 
 [![CI](https://github.com/Skull4721/vuln-patch-prioritizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Skull4721/vuln-patch-prioritizer/actions/workflows/ci.yml)
 
-A small IT team can't patch everything at once. This tool reads the software inventory of a fleet of
-computers and answers the question the team actually has on Monday morning: **what do we patch first,
-by when, and why?**
+A vulnerability prioritization tool that matches installed software to vulnerability feeds and produces a policy-driven patch queue.
 
 It matches the inventory against real vulnerability data (NVD CVE records, CISA's Known Exploited
 Vulnerabilities catalog and FIRST's EPSS scores), applies a written-down policy, and produces a
@@ -13,7 +11,7 @@ not a wall of CVE numbers.
 
 ![Overview](docs/overview.png)
 
-## The four terms, in plain English
+## Vulnerability data sources
 
 | Term | What it is | Who publishes it | How this tool uses it |
 |---|---|---|---|
@@ -36,14 +34,14 @@ CVSS score are never exploited, which is why sorting by CVSS alone sends teams a
 - **Transparent policy.** Every finding gets a priority (P1-P5), an SLA due date and a plain-English
   reason that names the rule that fired.
 - **Grouped by patch.** "One patch fixes N CVEs on M hosts", with the installed and target version per host.
-- **Honest about gaps.** Inventory rows that couldn't be mapped or whose version couldn't be read are
+- **Inventory coverage.** Inventory rows that couldn't be mapped or whose version couldn't be read are
   listed on a Coverage page instead of being silently dropped.
 - **Interfaces:** CLI, a self-contained HTML report, a FastAPI + Jinja dashboard, CSV exports for
   ticketing (formula-injection safe), and a JSON API.
 - **`vpp update-feeds`** downloads current data with caching, `ETag`/`If-Modified-Since`, NVD
   incremental updates and NVD API-key support.
 
-## Quick start (under 5 minutes)
+## Quick start
 
 Needs Python 3.11+ (CI uses 3.12).
 
@@ -285,7 +283,7 @@ Every push and pull request runs [GitHub Actions](.github/workflows/ci.yml):
 - The policy is one reasonable default, not a standard. Change the thresholds to match your organisation.
 - The dashboard has no authentication. Run it locally or behind your own access control.
 
-## Ideas for later
+## Roadmap
 
 - Distro advisory feeds (Ubuntu USN, Debian DSA, Red Hat OVAL) to remove backport false positives.
 - Read inventories straight from Intune, PDQ, Lansweeper or osquery exports.
